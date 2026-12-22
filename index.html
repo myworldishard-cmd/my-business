@@ -56,14 +56,28 @@
   .prices .note { margin: 0 0 14px; color: #5c5c5c; }
   .prices .fine { margin: 6px 0 0; font-size: .9rem; color: #5c5c5c; }
   .prices ul { margin: 0; }
-  .prices li {
+  .prices h3 { margin: 24px 0 10px; font-size: 1.05rem; color: #1a1a1a; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .cards li {
+    margin: 0;
+    padding: 16px 18px;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 16px;
+    gap: 12px;
+    font-size: 1rem;
+    border-left: 0;
+    border-top: 4px solid #1a1a1a;
+    border-radius: 0 0 6px 6px;
   }
-  .prices .price { font-weight: 600; white-space: nowrap; padding-right: 18px; }
+  .cards .price { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+  .cards .unit { font-size: .95rem; font-weight: 400; color: #5c5c5c; white-space: nowrap; }
+  .extras { margin-top: 20px !important; }
+  .extras li { margin-bottom: 8px; font-size: 1rem; }
+  @media (min-width: 340px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   @media (min-width: 600px) { .btn { display: inline-block; } }
 </style>
 </head>
@@ -83,17 +97,26 @@
   <section class="prices">
     <h2>Послуги і ціни</h2>
     <p class="note">Ціна залежить від товщини й виробника металу. Остаточну ціну підтвердимо по дзвінку.</p>
-    <ul>
-      <li><span>Профнастил (стіновий, покрівельний)</span><span class="price">від 280 грн/м²</span></li>
-      <li><span>Плоский лист (оцинкований, кольоровий)</span><span class="price">від 240 грн/м²</span></li>
-      <li><span>Планка коник</span><span class="price">від 110 грн/м.п.</span></li>
-      <li><span>Планка торцева</span><span class="price">від 70 грн/м.п.</span></li>
-      <li><span>Планка примикання</span><span class="price">від 80 грн/м.п.</span></li>
-      <li><span>Віконний відлив</span><span class="price">від 90 грн/м.п.</span></li>
-      <li><span>Міні-дах («парасолька») на димар</span><span class="price">від 450 грн/шт.</span></li>
-      <li><span>Планки за ескізами клієнта, довжиною до 3 м</span></li>
-      <li><span>Допомога з розрахунком матеріалу</span></li>
-      <li><span>Передзамовлення й доставка</span></li>
+    <h3>Листовий метал</h3>
+    <ul class="cards">
+      <li><span>Профнастил (стіновий, покрівельний)</span><span class="price">від 280 <span class="unit">грн/м²</span></span></li>
+      <li><span>Плоский лист (оцинкований, кольоровий)</span><span class="price">від 240 <span class="unit">грн/м²</span></span></li>
+    </ul>
+    <h3>Планки й відливи</h3>
+    <ul class="cards">
+      <li><span>Планка коник</span><span class="price">від 110 <span class="unit">грн/м.п.</span></span></li>
+      <li><span>Планка торцева</span><span class="price">від 70 <span class="unit">грн/м.п.</span></span></li>
+      <li><span>Планка примикання</span><span class="price">від 80 <span class="unit">грн/м.п.</span></span></li>
+      <li><span>Віконний відлив</span><span class="price">від 90 <span class="unit">грн/м.п.</span></span></li>
+    </ul>
+    <h3>Для димаря</h3>
+    <ul class="cards">
+      <li><span>Міні-дах («парасолька») на димар</span><span class="price">від 450 <span class="unit">грн/шт.</span></span></li>
+    </ul>
+    <ul class="extras">
+      <li>Планки за ескізами клієнта, довжиною до 3&nbsp;м</li>
+      <li>Допомога з розрахунком матеріалу</li>
+      <li>Передзамовлення й доставка</li>
     </ul>
     <p class="fine">Ціни орієнтовні, остаточну ціну підтвердимо по дзвінку.</p>
   </section>
