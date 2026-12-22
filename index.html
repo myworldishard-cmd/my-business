@@ -52,6 +52,18 @@
   }
   .btn:hover, .btn:focus { background: #000000; }
   .where { margin: 16px 0 0; font-size: .95rem; color: #5c5c5c; }
+  .prices { margin-bottom: 40px; }
+  .prices .note { margin: 0 0 14px; color: #5c5c5c; }
+  .prices .fine { margin: 6px 0 0; font-size: .9rem; color: #5c5c5c; }
+  .prices ul { margin: 0; }
+  .prices li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+  }
+  .prices .price { font-weight: 600; white-space: nowrap; padding-right: 18px; }
   @media (min-width: 600px) { .btn { display: inline-block; } }
 </style>
 </head>
@@ -67,6 +79,24 @@
     <li>Пропонуємо якісні матеріали для покрівлі.</li>
     <li>Безкоштовно розрахуємо потрібну кількість матеріалу та організуємо доставку на об'єкт.</li>
   </ul>
+
+  <section class="prices">
+    <h2>Послуги і ціни</h2>
+    <p class="note">Ціна залежить від товщини й виробника металу. Остаточну ціну підтвердимо по дзвінку.</p>
+    <ul>
+      <li><span>Профнастил (стіновий, покрівельний)</span><span class="price">від 280 грн/м²</span></li>
+      <li><span>Плоский лист (оцинкований, кольоровий)</span><span class="price">від 240 грн/м²</span></li>
+      <li><span>Планка коник</span><span class="price">від 110 грн/м.п.</span></li>
+      <li><span>Планка торцева</span><span class="price">від 70 грн/м.п.</span></li>
+      <li><span>Планка примикання</span><span class="price">від 80 грн/м.п.</span></li>
+      <li><span>Віконний відлив</span><span class="price">від 90 грн/м.п.</span></li>
+      <li><span>Міні-дах («парасолька») на димар</span><span class="price">від 450 грн/шт.</span></li>
+      <li><span>Планки за ескізами клієнта, довжиною до 3 м</span></li>
+      <li><span>Допомога з розрахунком матеріалу</span></li>
+      <li><span>Передзамовлення й доставка</span></li>
+    </ul>
+    <p class="fine">Ціни орієнтовні, остаточну ціну підтвердимо по дзвінку.</p>
+  </section>
 
   <!-- ЗАГЛУШКА: замініть адресу в href на справжню (див. нижче).
        Телефон:   tel:+380XXXXXXXXX
