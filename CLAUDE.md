@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Website for a roofing-materials shop, «Центр покрівлі» (Centr Krovly), in the town of Berestyn. Everything user-facing is in Ukrainian (`lang="uk"`), formal "ви", plain tone without hype or Russianisms.
 
-There is no build system, package manager, linter or test suite. `index.html` is a single static page with inline CSS; open it directly in a browser. It currently references `logo.png` (the tracked logo; the untracked `logo.jpg` is unused).
+There is no build system, package manager, linter or test suite. `index.html` is a single static page with inline CSS; open it directly in a browser. It currently references `logo.webp` (made from `logo.png`, which is kept as the source; the untracked `logo.jpg` is unused).
 
 ## Source of truth: brief.md
 
@@ -27,6 +27,30 @@ powershell -ExecutionPolicy Bypass -File .\slogans.ps1
 ```
 
 Note: the script reads `brief.md` into `$brief` but the request currently sends only `$task`, so the brief content is not actually passed to the model.
+
+## Сайт
+
+- Односторінковий сайт бізнесу «Центр покрівлі».
+- Звичайний HTML, CSS і JavaScript без фреймворків і бібліотек.
+- Кольори й шрифти тільки ті, що вже є в стилях `index.html` (змінні в `:root`). Нових не додавати.
+  - `--ink` #15181a: основний текст, темні кнопки.
+  - `--night` #111314: найтемніші блоки.
+  - `--accent` #c43a10: головні кнопки («cta»).
+  - `--accent-dk` #a52d0a: наведення на головну кнопку.
+  - `--accent-text` #b5330e: посилання, акцентний текст.
+  - `--mist` #eef1f2: світлий фон секцій.
+  - `--hero` #e4e8ea: фон першого екрана.
+  - `--line` #bcc4c8: лінії й рамки.
+  - `--muted` #4a5358: другорядний текст.
+  - `--roof` #474a51: дах у логотипі й малюнках.
+  - Також білий #fff (фон сторінки).
+  - Шрифти з Google Fonts: `Fira Sans` 400/600/700 для основного тексту (запасні Segoe UI, Arial) і `Fira Sans Extra Condensed` 700 для заголовків, змінна `--display` (запасні Arial Narrow, Liberation Sans Narrow).
+- Тексти українською, тон із [brief.md](brief.md) (розділ «Тон текстів»).
+- Ціни, адресу й години роботи брати тільки з brief.md. Нічого не вигадувати.
+- Усе має нормально виглядати на телефоні. Перевіряти вузький екран після кожної зміни.
+- Шляхи до файлів завжди відносні (`logo.webp`, `images/...`), без `/` на початку і без `file:///` чи `C:\`.
+- Анімації й переходи вимикаються при «зменшити рух»: `@media (prefers-reduced-motion: reduce)` у CSS і перевірка `matchMedia('(prefers-reduced-motion: reduce)')` у JS. Обидві вже є в `index.html`, нові анімації додавати туди ж.
+- Картинки для сайту у форматі WebP. Оригінали в папці `images` не чіпати: WebP-копії класти окремо.
 
 ## Бізнес
 

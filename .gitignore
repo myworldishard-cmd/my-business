@@ -1,2 +1,5 @@
 brief.md
 .env
+competitors/
+.playwright-mcp/
+landing-notes.md
