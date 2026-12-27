@@ -168,6 +168,7 @@
   .custom > div { flex: 1 1 560px; max-width: 760px; }
   .custom h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
   .custom p { margin: 0; text-wrap: pretty; }
+  .custom > .custom-btns { flex: 0 1 auto; max-width: none; display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* Калькулятор */
   .calc { background: var(--night); color: #fff; }
@@ -285,7 +286,7 @@
     .sheet { padding: 20px !important; }
     .sheet p.display, .sheet [style*="font-size: 44px"] { font-size: 36px !important; }
     .custom { margin-top: 24px; }
-    .custom .ghost { width: 100%; }
+    .custom-btns, .custom-btns a { width: 100%; }
     .calc-in { gap: 28px; }
     .stack { gap: 20px; }
     .result { padding: 24px; }
@@ -559,7 +560,10 @@
       <h3>Потрібна інша планка? Зігнемо за вашим ескізом, до 3&nbsp;м</h3>
       <p>Надішліть малюнок із розмірами. Рахуємо за штуку або за розгортку.</p>
     </div>
-    <a class="ghost" href="viber://chat?number=%2B380665233723">Надіслати ескіз у Viber</a>
+    <div class="custom-btns">
+      <a class="cta" href="#zayavka">Отримати розрахунок матеріалу</a>
+      <a class="ghost" href="viber://chat?number=%2B380665233723">Надіслати ескіз у Viber</a>
+    </div>
   </div>
 </section>
 
