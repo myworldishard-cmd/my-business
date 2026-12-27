@@ -128,7 +128,11 @@
   .top-act .cta { min-height: 48px; font-size: 17px; padding: 0 20px; }
   .top-icon { display: none; width: 50px; height: 50px; flex: none; border: 2px solid #fff; align-items: center; justify-content: center; }
   @media (max-width: 1340px) { .nav { gap: 11px; font-size: 16px; } }
-  @media (max-width: 1255px) { .nav { display: none; } }
+  /* Вужче за 1255: меню другим рядком шапки, щоб і на телефоні до цін був один дотик */
+  @media (max-width: 1255px) {
+    .nav { order: 3; flex: 1 1 100%; gap: 0 28px; border-top: 1px solid #3a4043; margin-bottom: -10px; }
+    .nav a { min-height: 44px; display: flex; align-items: center; }
+  }
 
   /* Перший екран */
   .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--hero); }
@@ -248,7 +252,9 @@
     body { font-size: 17px; line-height: 1.42; }
     .wrap { padding-left: 20px; padding-right: 20px; }
     .h2 { font-size: 42px; }
-    .top-in { padding-top: 12px; padding-bottom: 12px; flex-wrap: nowrap; gap: 12px; }
+    .top-in { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+    .brand { flex: 1 1 0; min-width: 0; }
+    .nav { justify-content: space-between; gap: 0 6px; font-size: 16px; margin-bottom: -8px; }
     .brand { gap: 12px; }
     .brand img { width: 66px; height: 46px; }
     .brand-name { font-size: 28px; }
@@ -299,6 +305,14 @@
     .note, .send { scroll-margin-bottom: 96px; } /* щоб не ховалися під нижньою панеллю */
     .bar { display: flex; position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 2px solid var(--ink); padding: 10px 20px; gap: 10px; }
     .bar a { flex: 1 1 0; font-size: 18px; min-height: 52px; padding: 0 16px; }
+  }
+
+  /* Найвужчі телефони: менше пунктів меню й менша назва, щоб усе влізло без прокручування вбік */
+  @media (max-width: 400px) { .nav a[href="#roboty"] { display: none; } }
+  @media (max-width: 360px) {
+    .brand { gap: 10px; }
+    .brand img { width: 56px; height: 40px; }
+    .brand-name { font-size: 23px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
