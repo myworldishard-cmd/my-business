@@ -779,7 +779,7 @@
   }
   function render() {
     var r = calc();
-    $('sum-title').textContent = r.title + ', орієнтовно';
+    $('sum-title').textContent = state.touched ? r.title + ', орієнтовно' : 'Приклад: ' + r.title.toLowerCase() + ' ' + r.size + '. Впишіть свої розміри';
     $('sum').textContent = r.sum;
     $('formula').textContent = r.text;
     return r;
