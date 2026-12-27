@@ -230,6 +230,15 @@
   .order form { display: flex; flex-direction: column; gap: 18px; }
   .order button { font: inherit; font-weight: 700; font-size: 21px; color: #fff; background: var(--accent); border: 0; min-height: 64px; padding: 0 24px; cursor: pointer; }
   .note { margin: 0; min-height: 27px; }
+  .note:empty { min-height: 0; }
+  .hint { margin: -6px 0 0; font-size: 16px; color: #c9ced1; }
+  .send { display: flex; flex-direction: column; gap: 12px; }
+  .send[hidden] { display: none; }
+  .send-title { margin: 0; font-weight: 700; font-size: 20px; }
+  .send-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  .order .ghost { border-color: #fff; color: #fff; }
+  .order .ghost:active { background: #fff; color: var(--ink); }
+  @media (hover: hover) { .order .ghost:hover { background: #fff; color: var(--ink); } }
   .foot { background: var(--night); color: #c9ced1; border-top: 1px solid #3a4043; }
   .foot-in { padding-top: 24px; padding-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 16px; }
   .bar { display: none; }
@@ -652,7 +661,17 @@
       <div class="field"><label for="ph">Телефон</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="field"><label for="ms">Що потрібно (за бажанням)</label><textarea id="ms" name="msg" rows="3"></textarea></div>
       <button class="cta" type="submit">Отримати розрахунок матеріалу</button>
+      <p class="hint">Далі оберете, куди надіслати заявку: Viber, Telegram чи WhatsApp. Або просто подзвоніть.</p>
       <p class="note" id="note" aria-live="polite"></p>
+      <div class="send" id="send" hidden>
+        <p class="send-title">Куди надіслати заявку?</p>
+        <div class="send-btns">
+          <a class="cta" id="send-viber" href="viber://chat?number=%2B380665233723">Viber</a>
+          <a class="ghost" id="send-wa" href="https://wa.me/380665233723" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="ghost" id="send-tg" href="https://t.me/+380665233723" target="_blank" rel="noopener">Telegram</a>
+          <a class="ghost" href="tel:+380665233723">Подзвонити</a>
+        </div>
+      </div>
     </form>
   </div>
 </section>
@@ -757,24 +776,31 @@
   // єВідновлення
   $('show-ev').addEventListener('click', function () { var d = $('evidnovlennya'); if (d) d.open = true; });
 
-  // Заявка: збираємо текст і відкриваємо Viber
+  // Заявка: збираємо текст, копіюємо його і даємо вибрати месенджер
   $('order-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('nm').value.trim(), phone = $('ph').value.trim(), msg = $('ms').value.trim(), note = $('note');
     if (!name || phone.replace(/\D/g, '').length < 9) {
+      $('send').hidden = true;
       note.textContent = "Впишіть ім'я й номер телефону, щоб ми могли передзвонити.";
       (name ? $('ph') : $('nm')).focus();
       return;
     }
     var text = 'Заявка з сайту\nІм\'я: ' + name + '\nТелефон: ' + phone + (msg ? '\nЩо потрібно: ' + msg : '');
+    $('send-viber').href = 'viber://chat?number=' + encodeURIComponent(PHONE) + '&draft=' + encodeURIComponent(text);
+    $('send-wa').href = 'https://wa.me/' + PHONE.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
     var done = function (copied) {
-      note.textContent = 'Відкриваємо Viber. Якщо він не відкрився, подзвоніть 066 52 33 723' + (copied ? ', текст заявки скопійовано.' : '.');
-      window.location.href = 'viber://chat?number=' + encodeURIComponent(PHONE) + '&draft=' + encodeURIComponent(text);
+      note.textContent = copied
+        ? 'Заявку зібрано й скопійовано. У Viber і WhatsApp текст підставиться сам, у Telegram вставте його в чат.'
+        : 'Заявку зібрано. У Viber і WhatsApp текст підставиться сам, у Telegram напишіть те саме, що у формі.';
+      $('send').hidden = false;
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
     } else { done(false); }
   });
+  // Якщо клієнт змінив дані після вибору, збираємо заявку заново
+  $('order-form').addEventListener('input', function () { $('send').hidden = true; $('note').textContent = ''; });
 
   // Рух
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -15,7 +15,7 @@ There is no build system, package manager, linter or test suite. `index.html` is
 Things that are easy to get wrong:
 - **Prices and delivery terms in brief.md are placeholders** (marked "умовні"). Exact prices depend on metal thickness and manufacturer and will be supplied later. Do not present them as final.
 - Real contact data: phone 066 52 33 723 with Viber, Telegram and WhatsApp (`tel:+380665233723`).
-- Order requests are meant to arrive in the owner's Viber. A seller also works in the shop. There is no server: the form in `index.html` builds the request text, copies it and opens `viber://chat?...&draft=`.
+- Order requests are meant to arrive in the owner's Viber. A seller also works in the shop. There is no server: the form in `index.html` builds the request text, copies it and then offers a choice: Viber (`viber://chat?...&draft=`, listed first), WhatsApp (`wa.me/...?text=`), Telegram (text is pasted by hand) or a call. Viber alone is not enough: most computers and some phones have no Viber.
 - The brief's "Слогани й описи послуг" section is model-generated draft text, to be proofread before publishing.
 
 ## Slogan script
