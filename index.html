@@ -203,7 +203,7 @@
   .ev { background: var(--ink); color: #fff; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 56px; }
   .ev h3 { margin: 0; flex: 1 1 380px; font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; }
   .ev p { margin: 0; flex: 1 1 480px; text-wrap: pretty; }
-  .ev a { color: #fff; font-weight: 700; }
+  .ev a { color: #fff; font-weight: 700; display: inline-block; padding: 11px 0; margin: -11px 0; } /* зона дотику ≥ 44 точки */
 
   /* Питання */
   .faq { background: var(--mist); }
@@ -217,9 +217,9 @@
   /* Контакти */
   .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 40px 64px; }
   .contacts address { font-style: normal; font-size: 22px; line-height: 1.4; }
-  .addr-link { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .addr-link { display: inline-block; padding: 9px 0; margin: -9px 0; color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .addr-link:hover { color: var(--accent-text); }
-  .foot a { color: #fff; }
+  .foot a { color: #fff; display: inline-block; padding: 12px 0; margin: -12px 0; }
   .foot a:hover { color: #fff; }
   .hours { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 28px; font-size: 20px; }
   .hours dd { margin: 0; font-weight: 700; }
