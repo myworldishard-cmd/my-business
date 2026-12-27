@@ -706,7 +706,8 @@
   };
   var vals = {};
   Object.keys(FIELDS).forEach(function (u) { FIELDS[u].forEach(function (f) { vals[f[0]] = f[2]; }); });
-  var state = { color: 0, prod: 'prof' };
+  // touched: клієнт сам щось міняв у калькуляторі. Доки ні, там лише приклад, і в заявку його не підставляємо
+  var state = { color: 0, prod: 'prof', touched: false };
   var $ = function (id) { return document.getElementById(id); };
   var num = function (v) { var n = parseFloat(String(v).replace(',', '.')); return n > 0 ? n : 0; };
   var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString('uk-UA'); };
@@ -728,7 +729,7 @@
     });
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('.sw');
-      if (b) { state.color = +b.dataset.i; paintColor(); render(); }
+      if (b) { state.color = +b.dataset.i; if (b.classList.contains('sq')) state.touched = true; paintColor(); render(); }
     });
   }
   function paintColor() {
@@ -744,7 +745,7 @@
       var d = document.createElement('div'); d.className = 'field';
       d.innerHTML = '<label for="f-' + f[0] + '">' + f[1] + '</label><input id="f-' + f[0] + '" inputmode="decimal">';
       var inp = d.querySelector('input'); inp.value = vals[f[0]];
-      inp.addEventListener('input', function () { vals[f[0]] = inp.value; render(); });
+      inp.addEventListener('input', function () { vals[f[0]] = inp.value; state.touched = true; render(); });
       box.appendChild(d);
     });
   }
@@ -764,12 +765,12 @@
     $('formula').textContent = r.text;
     return r;
   }
-  $('prod').addEventListener('change', function (e) { state.prod = e.target.value; buildFields(); render(); });
+  $('prod').addEventListener('change', function (e) { state.prod = e.target.value; state.touched = true; buildFields(); render(); });
   document.querySelectorAll('[data-fill]').forEach(function (a) {
     a.addEventListener('click', function () {
       var r = calc();
-      $('ms').value = a.dataset.fill + ': ' + r.title + ', ' + r.size + ', колір ' + colorName();
-      $('note').textContent = '';
+      $('ms').value = state.touched ? a.dataset.fill + ': ' + r.title + ', ' + r.size + ', колір ' + colorName() : a.dataset.fill;
+      $('note').textContent = ''; $('send').hidden = true;
     });
   });
 
