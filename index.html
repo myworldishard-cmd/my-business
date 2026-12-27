@@ -296,6 +296,7 @@
     .map { height: 300px; }
     .order h2 { font-size: 46px; }
     .order button { font-size: 18px; min-height: 60px; padding: 0 12px; }
+    .note, .send { scroll-margin-bottom: 96px; } /* щоб не ховалися під нижньою панеллю */
     .bar { display: flex; position: sticky; bottom: 0; z-index: 5; background: #fff; border-top: 2px solid var(--ink); padding: 10px 20px; gap: 10px; }
     .bar a { flex: 1 1 0; font-size: 18px; min-height: 52px; padding: 0 16px; }
   }
@@ -784,7 +785,8 @@
     if (!name || phone.replace(/\D/g, '').length < 9) {
       $('send').hidden = true;
       note.textContent = "Впишіть ім'я й номер телефону, щоб ми могли передзвонити.";
-      (name ? $('ph') : $('nm')).focus();
+      (name ? $('ph') : $('nm')).focus({ preventScroll: true });
+      note.scrollIntoView({ block: 'nearest' });
       return;
     }
     var text = 'Заявка з сайту\nІм\'я: ' + name + '\nТелефон: ' + phone + (msg ? '\nЩо потрібно: ' + msg : '');
@@ -795,6 +797,7 @@
         ? 'Заявку зібрано й скопійовано. У Viber і WhatsApp текст підставиться сам, у Telegram вставте його в чат.'
         : 'Заявку зібрано. У Viber і WhatsApp текст підставиться сам, у Telegram напишіть те саме, що у формі.';
       $('send').hidden = false;
+      $('send').scrollIntoView({ block: 'nearest' });
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
