@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Website for a roofing-materials shop, «Центр покрівлі» (Centr Krovly), in the town of Berestyn. Everything user-facing is in Ukrainian (`lang="uk"`), formal "ви", plain tone without hype or Russianisms.
 
-There is no build system, package manager, linter or test suite. `index.html` is a single static page with inline CSS; open it directly in a browser. It currently references `logo.webp` (made from `logo.png`, which is kept as the source; the untracked `logo.jpg` is unused).
+`index.html` is a single static page with inline CSS and JS; there is no build step, linter or test suite. `server.js` (Node.js, only dependency `pg`) serves the page and accepts order requests. Run it with `npm install` and `npm start`. It serves only the files in its `FILES` list, so new images must be added there. The page uses `logo.webp` (made from `logo.png`, which is kept as the source; the untracked `logo.jpg` is unused).
+
+Every push to `main` deploys to Railway: https://centr-pokrivli-production.up.railway.app. The old GitHub Pages address redirects there with a script at the top of `index.html`.
 
 ## Source of truth: brief.md
 
@@ -15,7 +17,8 @@ There is no build system, package manager, linter or test suite. `index.html` is
 Things that are easy to get wrong:
 - **Prices and delivery terms in brief.md are placeholders** (marked "умовні"). Exact prices depend on metal thickness and manufacturer and will be supplied later. Do not present them as final.
 - Real contact data: phone 066 52 33 723 with Viber, Telegram and WhatsApp (`tel:+380665233723`).
-- Order requests are meant to arrive in the owner's Viber. A seller also works in the shop. There is no server: the form in `index.html` builds the request text, copies it and then offers a choice: Viber (`viber://chat?...&draft=`, listed first), WhatsApp (`wa.me/...?text=`), Telegram (text is pasted by hand) or a call. Viber alone is not enough: most computers and some phones have no Viber.
+- Order requests: the form posts to `POST /api/zayavka`. The server validates the fields again, inserts a row into the PostgreSQL table `leads` (status «нова», source «сайт») and messages the owner through a Telegram bot. The client sees «дякуємо» only if the Telegram message was delivered; otherwise the page shows the phone number and Viber/WhatsApp/Telegram links with the request text. The server reads the allowed services from `<select id="srv">` in `index.html`, so edit the list only there. Field rules exist in both `index.html` and `server.js`: change them together.
+- Secrets (`DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `OWNER_TELEGRAM_ID`) come only from environment variables. The Railway `leads` table holds real requests only: never write test data there. Do not log client names or phones.
 - The brief's "Слогани й описи послуг" section is model-generated draft text, to be proofread before publishing.
 
 ## Slogan script

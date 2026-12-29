@@ -3,3 +3,11 @@ brief.md
 competitors/
 .playwright-mcp/
 landing-notes.md
+leads.db
+leads.db-journal
+leads.db-wal
+leads.db-shm
+leads-export.csv
+leads.backup.db
+backup/
+node_modules/

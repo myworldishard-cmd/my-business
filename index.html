@@ -249,9 +249,14 @@
   .order h2 { font-size: 80px; line-height: .95; text-wrap: balance; }
   .order form { display: flex; flex-direction: column; gap: 18px; }
   .order button { font: inherit; font-weight: 700; font-size: 21px; color: #fff; background: var(--accent); border: 0; min-height: 64px; padding: 0 24px; cursor: pointer; }
-  .note { margin: 0; min-height: 27px; }
+  .order button:disabled { background: #3a4247; cursor: default; }
+  .order input[type="date"] { min-width: 0; -webkit-appearance: none; appearance: none; }
+  .order [aria-invalid="true"] { box-shadow: 0 0 0 4px var(--accent); }
+  .err { margin: 2px 0 0; font-size: 16px; line-height: 1.35; }
+  .err:empty { display: none; }
+  .note { margin: 0; min-height: 27px; font-size: 20px; font-weight: 700; }
+  .note a { color: #fff; white-space: nowrap; }
   .note:empty { min-height: 0; }
-  .hint { margin: -6px 0 0; font-size: 16px; color: #c9ced1; }
   .send { display: flex; flex-direction: column; gap: 12px; }
   .note, .send { scroll-margin-bottom: 24px; }
   .send[hidden] { display: none; }
@@ -351,7 +356,7 @@
     </nav>
     <div class="top-act">
       <a class="top-tel" href="tel:+380665233723">066 52 33 723</a>
-      <a class="cta" href="#zayavka">Отримати розрахунок матеріалу</a>
+      <a class="cta" href="#zayavka">Залишити заявку</a>
     </div>
     <a class="top-icon" href="tel:+380665233723" aria-label="Подзвонити 066 52 33 723"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" d="M5 3H9L11 8L8.5 9.8A12 12 0 0 0 14.2 15.5L16 13L21 15V19A2 2 0 0 1 19 21A16 16 0 0 1 3 5A2 2 0 0 1 5 3Z"></path></svg></a>
   </div>
@@ -417,7 +422,7 @@
     <div class="hero-head">
       <h1>Швидко гнемо планки на місці за вашим ескізом</h1>
       <div class="hero-btns">
-        <a class="cta big" href="#zayavka">Отримати розрахунок матеріалу</a>
+        <a class="cta big" href="#zayavka">Залишити заявку</a>
         <a class="ghost big" href="tel:+380665233723">Подзвонити<span class="tel-num">: 066 52 33 723</span></a>
       </div>
     </div>
@@ -614,7 +619,7 @@
       <p>Надішліть малюнок із розмірами. Рахуємо за штуку або за розгортку.</p>
     </div>
     <div class="custom-btns">
-      <a class="cta" href="#zayavka">Отримати розрахунок матеріалу</a>
+      <a class="cta" href="#zayavka">Залишити заявку</a>
       <a class="ghost" href="viber://chat?number=%2B380665233723">Надіслати ескіз у Viber</a>
     </div>
   </div>
@@ -690,7 +695,7 @@
     <div class="faq-side" data-reveal>
       <h2 class="h2">Часті питання</h2>
       <p>Не знайшли відповіді? Напишіть або подзвоніть, порахуємо разом.</p>
-      <a class="cta" href="#zayavka">Отримати розрахунок матеріалу</a>
+      <a class="cta" href="#zayavka">Залишити заявку</a>
     </div>
     <div class="faq-list" data-reveal>
 <details open style="border-bottom: 1px solid #9aa4a9"><summary style="cursor: pointer; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 700; font-size: 21px; line-height: 1.3">Як швидко зробите планку чи відлив?<svg class="plus" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path d="M11 2V20M2 11H20" stroke="#c43a10" stroke-width="3"></path></svg></summary><p style="margin: 0; padding: 0 40px 24px 0">2–3 відливи згинаємо за 5 хвилин. Залиште заявку, ми передзвонимо й домовимося про час.</p></details>
@@ -725,18 +730,49 @@
 <section id="zayavka" class="order">
   <div class="wrap sec order-in">
     <div data-reveal style="display: flex; flex-direction: column; gap: 24px">
-      <h2 class="h2">Порахуємо матеріал на ваш дах</h2>
-      <p style="margin: 0; font-size: 20px; max-width: 460px; text-wrap: pretty">Залиште номер, ми передзвонимо й разом порахуємо, скільки чого треба.</p>
+      <h2 class="h2">Залиште заявку</h2>
+      <p style="margin: 0; font-size: 20px; max-width: 460px; text-wrap: pretty">Напишіть, що й на коли потрібно. Ми зв'яжемося з вами, уточнимо розміри й ціну і разом порахуємо, скільки чого треба.</p>
     </div>
     <form id="order-form" data-reveal novalidate>
-      <div class="field"><label for="nm">Ваше ім'я</label><input id="nm" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="ph">Телефон</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
-      <div class="field"><label for="ms">Що потрібно (за бажанням)</label><textarea id="ms" name="msg" rows="3"></textarea></div>
-      <button class="cta" type="submit">Отримати розрахунок матеріалу</button>
-      <p class="hint">Далі оберете, куди надіслати заявку: Viber, Telegram чи WhatsApp. Або просто подзвоніть.</p>
+      <div class="field"><label for="nm">Ваше ім'я</label><input id="nm" name="name" autocomplete="name" maxlength="80" required aria-describedby="nm-err"><p class="err" id="nm-err"></p></div>
+      <div class="field"><label for="ph">Телефон або нік у Telegram</label><input id="ph" name="phone" type="text" autocomplete="tel" autocapitalize="off" spellcheck="false" maxlength="40" required aria-describedby="ph-err"><p class="err" id="ph-err"></p></div>
+      <div class="field"><label for="srv">Що потрібно</label>
+        <!-- Цей список читає і сервер: приймає лише значення звідси -->
+        <select id="srv" name="service" required aria-describedby="srv-err">
+          <option value="">Виберіть зі списку</option>
+          <optgroup label="Листи">
+            <option value="Профнастил">Профнастил</option>
+            <option value="Плоский лист">Плоский лист</option>
+          </optgroup>
+          <optgroup label="Планки">
+            <option value="Коник">Коник</option>
+            <option value="Торцева планка">Торцева планка</option>
+            <option value="Карнизна планка">Карнизна планка</option>
+            <option value="Планка примикання">Планка примикання</option>
+            <option value="Єндова">Єндова</option>
+            <option value="Кути">Кути</option>
+            <option value="Снігозатримувач">Снігозатримувач</option>
+            <option value="Парапет">Парапет</option>
+            <option value="Віконний відлив">Віконний відлив</option>
+            <option value="Планка за ескізом">Планка за ескізом</option>
+          </optgroup>
+          <optgroup label="Інше">
+            <option value="Ковпак на димар">Ковпак на димар</option>
+            <option value="Сайдинг-панелі">Сайдинг-панелі</option>
+            <option value="Паркан із ламелей">Паркан із ламелей</option>
+            <option value="Водостічна система">Водостічна система</option>
+            <option value="Кріплення й супутні товари">Кріплення й супутні товари</option>
+            <option value="Розрахунок матеріалу на дах">Розрахунок матеріалу на дах</option>
+          </optgroup>
+        </select><p class="err" id="srv-err"></p></div>
+      <div class="field"><label for="dt">На коли потрібно</label><input id="dt" name="date" type="date" required aria-describedby="dt-err"><p class="err" id="dt-err"></p></div>
+      <div class="field"><label for="ms">Коментар (за бажанням)</label><textarea id="ms" name="comment" rows="3" maxlength="1000" placeholder="Розміри, колір, адреса доставки" aria-describedby="ms-err"></textarea><p class="err" id="ms-err"></p></div>
+      <div class="sr-only" aria-hidden="true"><label for="website">Не заповнюйте</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="cta" type="submit" id="order-btn">Залишити заявку</button>
+      <noscript><p class="note">Форма не працює без JavaScript. Подзвоніть нам: <a href="tel:+380665233723">066 52 33 723</a></p></noscript>
       <p class="note" id="note" aria-live="polite"></p>
       <div class="send" id="send" hidden>
-        <p class="send-title">Куди надіслати заявку?</p>
+        <p class="send-title">Або надішліть цю заявку в месенджер</p>
         <div class="send-btns">
           <a class="cta" id="send-viber" href="viber://chat?number=%2B380665233723">Viber</a>
           <a class="ghost" id="send-wa" href="https://wa.me/380665233723" target="_blank" rel="noopener">WhatsApp</a>
@@ -841,41 +877,114 @@
   document.querySelectorAll('[data-fill]').forEach(function (a) {
     a.addEventListener('click', function () {
       var r = calc();
-      $('ms').value = state.touched ? a.dataset.fill + ': ' + r.title + ', ' + r.size + ', колір ' + colorName() : a.dataset.fill;
-      $('note').textContent = ''; $('send').hidden = true;
+      $('ms').value = state.touched ? a.dataset.fill + ': ' + r.size + ', колір ' + colorName() : a.dataset.fill;
+      if (state.touched) { $('srv').value = r.title; fieldError('service', ''); }
+      clearNote();
     });
   });
 
   // єВідновлення
   $('show-ev').addEventListener('click', function () { var d = $('evidnovlennya'); if (d) d.open = true; });
 
-  // Заявка: збираємо текст, копіюємо його і даємо вибрати месенджер
-  $('order-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = $('nm').value.trim(), phone = $('ph').value.trim(), msg = $('ms').value.trim(), note = $('note');
-    if (!name || phone.replace(/\D/g, '').length < 9) {
-      $('send').hidden = true;
-      note.textContent = "Впишіть ім'я й номер телефону, щоб ми могли передзвонити.";
-      (name ? $('ph') : $('nm')).focus({ preventScroll: true });
-      note.scrollIntoView({ block: 'nearest' });
-      return;
+  // Заявка. Тут перевіряємо поля, щоб одразу підказати. Сервер перевіряє їх ще раз, записує заявку і пише власникові
+  var INPUTS = { name: 'nm', phone: 'ph', service: 'srv', date: 'dt', comment: 'ms' };
+  var PHONE_TEXT = '066 52 33 723';
+  var sending = false;
+  // Europe/Kiev: цю назву знають і старі браузери. Дата за Києвом, хоч би де був клієнт
+  function kyivToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kiev', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  function yearFrom(day) { return (+day.slice(0, 4) + 1) + day.slice(4); }
+  $('dt').min = kyivToday(); $('dt').max = yearFrom($('dt').min);
+
+  function fieldError(key, text) {
+    var el = $(INPUTS[key]);
+    $(INPUTS[key] + '-err').textContent = text;
+    if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  function showErrors(errors) {
+    var first = null;
+    Object.keys(INPUTS).forEach(function (key) {
+      fieldError(key, errors[key] || '');
+      if (errors[key] && !first) first = $(INPUTS[key]);
+    });
+    if (first) first.focus();
+  }
+  function clearNote() { $('note').textContent = ''; $('send').hidden = true; }
+  function say(text, withPhone) {
+    var note = $('note'); note.textContent = text;
+    if (withPhone) {
+      var a = document.createElement('a'); a.href = 'tel:' + PHONE; a.textContent = PHONE_TEXT;
+      note.appendChild(document.createTextNode(' ')); note.appendChild(a);
     }
-    var text = 'Заявка з сайту\nІм\'я: ' + name + '\nТелефон: ' + phone + (msg ? '\nЩо потрібно: ' + msg : '');
+  }
+  function check(d) {
+    var e = {}, digits = d.phone.replace(/\D/g, ''), today = kyivToday();
+    if (d.name.length < 2 || !/[^\d\s.,_()+-]/.test(d.name)) e.name = "Впишіть ім'я, від 2 до 80 символів.";
+    var nick = /^@?[a-z][a-z0-9_]{4,31}$/i.test(d.phone);
+    var number = /^\+?[\d\s().-]+$/.test(d.phone) && /^(0\d{9}|380\d{9})$/.test(digits);
+    if (!nick && !number) e.phone = 'Впишіть номер, наприклад 066 123 45 67, або нік у Telegram, наприклад @ivan_dakh.';
+    if (!d.service) e.service = 'Виберіть зі списку, що потрібно.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) e.date = 'Виберіть дату, на коли потрібно.';
+    else if (d.date < today) e.date = 'Ця дата вже минула. Виберіть іншу.';
+    else if (d.date > yearFrom(today)) e.date = 'Виберіть дату в межах року.';
+    else if (new Date(d.date + 'T12:00:00Z').getUTCDay() === 0) e.date = 'У неділю ми не працюємо. Виберіть інший день.';
+    if (d.comment.length > 1000) e.comment = 'Скоротіть коментар до 1000 символів.';
+    return e;
+  }
+  // Запасний шлях, якщо заявка не дійшла: той самий текст у месенджер
+  function offerMessengers(d) {
+    var text = 'Заявка з сайту\nІм\'я: ' + d.name + '\nКонтакт: ' + d.phone + '\nПослуга: ' + d.service +
+      '\nНа коли: ' + d.date.split('-').reverse().join('.') + (d.comment ? '\nКоментар: ' + d.comment : '');
     $('send-viber').href = 'viber://chat?number=' + encodeURIComponent(PHONE) + '&draft=' + encodeURIComponent(text);
     $('send-wa').href = 'https://wa.me/' + PHONE.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
-    var done = function (copied) {
-      note.textContent = copied
-        ? 'Заявку зібрано й скопійовано. У Viber і WhatsApp текст підставиться сам, у Telegram вставте його в чат.'
-        : 'Заявку зібрано. У Viber і WhatsApp текст підставиться сам, у Telegram напишіть те саме, що у формі.';
-      $('send').hidden = false;
-      $('send').scrollIntoView({ block: 'nearest' });
+    $('send-tg').href = 'https://t.me/' + PHONE + '?text=' + encodeURIComponent(text);
+    $('send').hidden = false;
+  }
+  $('order-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    var form = e.target, btn = $('order-btn');
+    var d = {
+      name: $('nm').value.trim(), phone: $('ph').value.trim(), service: $('srv').value,
+      date: $('dt').value, comment: $('ms').value.trim(), website: $('website').value
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else { done(false); }
+    clearNote();
+    var errors = check(d);
+    showErrors(errors);
+    if (Object.keys(errors).length) return;
+
+    sending = true; btn.disabled = true; btn.textContent = 'Надсилаємо…';
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+    fetch('api/zayavka', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) { return res.json().then(function (r) { r.status = res.status; return r; }); })
+      .catch(function () { return { ok: false }; })
+      .then(function (r) {
+        clearTimeout(timer);
+        sending = false; btn.disabled = false; btn.textContent = 'Залишити заявку';
+        if (r.ok) {
+          form.reset();
+          say('Дякуємо, заявку отримали. ' + (/[a-z]/i.test(d.phone) ? 'Напишемо вам у Telegram' : 'Передзвонимо') + ' в робочий час: пн–пт 8:00–17:00, сб 8:00–14:00.');
+        } else if (r.errors) {
+          showErrors(r.errors);
+          return;
+        } else if (r.saved) {
+          form.reset(); // заявка вже в базі, другу таку саму не створюємо
+          say('Заявку записано, але сповіщення не дійшло. Подзвоніть, будь ласка:', true);
+          offerMessengers(d);
+        } else if (r.status === 429) {
+          say('Забагато заявок поспіль. Спробуйте за 10 хвилин або подзвоніть:', true);
+        } else {
+          say('Заявка не надійшла. Подзвоніть, будь ласка:', true);
+          offerMessengers(d);
+        }
+        ($('send').hidden ? $('note') : $('send')).scrollIntoView({ block: 'nearest' });
+      });
   });
-  // Якщо клієнт змінив дані після вибору, збираємо заявку заново
-  $('order-form').addEventListener('input', function () { $('send').hidden = true; $('note').textContent = ''; });
+  // Клієнт виправляє поле: прибираємо підказку під ним і старе повідомлення
+  $('order-form').addEventListener('input', function (e) {
+    clearNote();
+    if (INPUTS[e.target.name]) fieldError(e.target.name, '');
+  });
 
   // Рух
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
